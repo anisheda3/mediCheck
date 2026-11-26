@@ -1,0 +1,18 @@
+# UI
+streamlit>=1.40
+pandas
+
+# Agents + harness (LangGraph)
+langgraph>=0.6
+langchain-core
+langchain-mcp-adapters
+mcp>=1.10
+
+# The final system's models: Qwen3-4B + LoRA judge (Hugging Face), retrieval (bge-small, BM25, cross-encoder)
+torch
+transformers>=4.51
+accelerate>=0.33
+peft>=0.12
+sentence-transformers
+rank-bm25
+numpy

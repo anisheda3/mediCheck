@@ -1,0 +1,199 @@
+{
+ "headline": {
+  "accuracy": 0.787,
+  "accuracy_ci": [
+   0.74,
+   0.833
+  ],
+  "macro_f1": 0.777,
+  "macro_f1_ci": [
+   0.729,
+   0.825
+  ],
+  "cv_macro_f1": 0.773,
+  "per_class": {
+   "SUPPORT": [
+    0.896,
+    0.766,
+    0.826
+   ],
+   "CONTRADICT": [
+    0.712,
+    0.734,
+    0.723
+   ],
+   "NEI": [
+    0.734,
+    0.839,
+    0.783
+   ]
+  },
+  "abstain": {
+   "coverage": 0.65,
+   "accuracy": 0.887
+  },
+  "ece": 0.028,
+  "vs_3b": {
+   "delta": 0.062,
+   "ci": [
+    0.01,
+    0.115
+   ],
+   "p": 0.009
+  }
+ },
+ "journey": [
+  {
+   "name": "Round 1",
+   "model": "Qwen2.5-1.5B zero-shot",
+   "f1": 0.548,
+   "note": "dev-split tuning, hybrid retriever, k = 1"
+  },
+  {
+   "name": "Round 2",
+   "model": "Qwen2.5-1.5B + contrastive LoRA",
+   "f1": 0.68,
+   "note": "grouped CV \u00b7 pre-registered H1\u2013H3 \u00b7 only H3 held"
+  },
+  {
+   "name": "Round 3",
+   "model": "Qwen2.5-3B + contrastive LoRA",
+   "f1": 0.716,
+   "note": "ensembles and trap training rejected on CV"
+  },
+  {
+   "name": "4B v1",
+   "model": "Qwen3-4B + LoRA, reads whole abstracts",
+   "f1": 0.761,
+   "note": "free Colab T4"
+  },
+  {
+   "name": "4B v2",
+   "model": "LoRA trained on whole abstracts + learned rule",
+   "f1": 0.777,
+   "note": "final system"
+  }
+ ],
+ "table": [
+  {
+   "system": "Majority class",
+   "acc": 0.413,
+   "f1": 0.195,
+   "f1_c": 0.0,
+   "tokens": 0,
+   "kind": "baseline"
+  },
+  {
+   "system": "B1 \u00b7 judge only, no retrieval",
+   "acc": 0.42,
+   "f1": 0.418,
+   "f1_c": 0.394,
+   "tokens": 112,
+   "kind": "baseline"
+  },
+  {
+   "system": "B3 \u00b7 retrieve + DeBERTa-NLI",
+   "acc": 0.507,
+   "f1": 0.501,
+   "f1_c": 0.485,
+   "tokens": 919,
+   "kind": "baseline"
+  },
+  {
+   "system": "B2 \u00b7 retrieve + judge in one prompt",
+   "acc": 0.75,
+   "f1": 0.745,
+   "f1_c": 0.709,
+   "tokens": 1168,
+   "kind": "baseline"
+  },
+  {
+   "system": "Final system",
+   "acc": 0.787,
+   "f1": 0.777,
+   "f1_c": 0.723,
+   "tokens": 5187,
+   "kind": "final"
+  },
+  {
+   "system": "A1 \u00b7 judge reads only \u22643 selected sentences",
+   "acc": 0.773,
+   "f1": 0.764,
+   "f1_c": 0.707,
+   "tokens": 4310,
+   "kind": "ablation"
+  },
+  {
+   "system": "A2 \u00b7 k = 1",
+   "acc": 0.793,
+   "f1": 0.791,
+   "f1_c": 0.773,
+   "tokens": 1703,
+   "kind": "ablation"
+  },
+  {
+   "system": "A2 \u00b7 k = 5",
+   "acc": 0.787,
+   "f1": 0.78,
+   "f1_c": 0.738,
+   "tokens": 8704,
+   "kind": "ablation"
+  },
+  {
+   "system": "A3 \u00b7 + cross-encoder re-ranker",
+   "acc": 0.787,
+   "f1": 0.777,
+   "f1_c": 0.718,
+   "tokens": 5305,
+   "kind": "ablation"
+  },
+  {
+   "system": "A5 \u00b7 earlier decision rule",
+   "acc": 0.777,
+   "f1": 0.771,
+   "f1_c": 0.74,
+   "tokens": 5187,
+   "kind": "ablation"
+  }
+ ],
+ "errors": [
+  {
+   "stage": "Judge wrong on the right evidence",
+   "n": 30
+  },
+  {
+   "stage": "False alarm on a distractor abstract",
+   "n": 18
+  },
+  {
+   "stage": "Retrieval: gold abstract not in the top 3",
+   "n": 16
+  }
+ ],
+ "diagnostics": [
+  {
+   "k": "Faithfulness",
+   "v": "removing the quotes flips 47% of verdicts (random sentences: 4%)"
+  },
+  {
+   "k": "Negation",
+   "v": "negated claims flip correctly 90\u201394% of the time"
+  },
+  {
+   "k": "Distractors",
+   "v": "says NEI on 85% of hard distractor abstracts"
+  },
+  {
+   "k": "Calibration",
+   "v": "ECE 0.028"
+  },
+  {
+   "k": "Out of domain",
+   "v": "Climate-FEVER 0.595 vs 0.400 for an NLI model"
+  },
+  {
+   "k": "Official evaluator",
+   "v": "AllenAI SciFact evaluator re-run: \u0394 = 0"
+  }
+ ]
+}

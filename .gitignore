@@ -1,0 +1,32 @@
+# Whitelist: this repository holds only the final system.
+# Everything else in the project folder (earlier rounds, artefacts, scripts, course material) stays local.
+/*
+!/.gitignore
+!/README.md
+!/P08_Colab_Qwen3_4B_v2.ipynb
+!/P08_Colab_Qwen3_4B_v2_executed.ipynb
+!/.github/
+!/diagrams/
+!/website/
+!/Claim_Checker_app/
+
+# ---- inside the kept folders
+website/node_modules/
+website/dist/
+*.tsbuildinfo
+Claim_Checker_app/data/cache/
+**/__pycache__/
+*.log
+.venv/
+.ipynb_checkpoints/
+.env
+.env.*
+constraints.txt
+*.safetensors
+*.npy
+**/label_audit_KEY_*
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
